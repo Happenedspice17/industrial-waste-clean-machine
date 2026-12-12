@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from tools import check_branch, check_commit_msg, check_traceability, dfma, econ, fmea, wcca
+from tools import check_branch, check_commit_msg, check_traceability, data, dfma, econ, fmea, wcca
 
 
 @pytest.mark.parametrize(
@@ -157,3 +157,15 @@ def test_econ_degreaser_costs_more() -> None:
     assert wet["opex"] - dry["opex"] == pytest.approx(sol * 0.03 * 65 + 0.005 * 900 * 1.347, abs=1)
     assert dry["waste_benefit"] - wet["waste_benefit"] == pytest.approx(sol * 6, abs=1)
     assert wet["investment"] == pytest.approx(21310.08 + 76 * 150, abs=1)
+
+
+def test_data_changelog_and_release() -> None:
+    text = "# Changelog\n\nIntro.\n\n## Unreleased\n\n## v0.1.0 · 2026-11-21 · Base\n\n### #1 · x\n"
+    entry = data.changelog_entry(pr=7, kind="feat", title="T", changes=["a"], validation="ok", refs="SR-001", day="D")
+    added = data.insert_unreleased(text, entry)
+    assert data.unreleased(added) == ["#7 · D · feat · T"]
+    released = data.release_text(added, "0.2.0", "Next", "", "D2")
+    assert data.unreleased(released) == []
+    assert released.index("## v0.2.0") < released.index("### #7") < released.index("## v0.1.0")
+    with pytest.raises(SystemExit):
+        data.release_text(text, "0.2.0", "Empty", "", "D2")

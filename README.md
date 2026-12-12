@@ -355,7 +355,7 @@ gave us [21 lessons](docs/01-lessons-learned.md) that we apply by default:
 | [`requirements/`](requirements/) | `requirements.yaml` — single source of truth (R1–R10 → SR-xxx) |
 | [`risk/`](risk/) | DFMEA, SCCAF register, WCCA inputs, DFMA worksheets |
 | [`tests/`](tests/) | Unit tests for the tools (app tests live next to their code) |
-| [`tools/`](tools/) | Checkers and calculators: traceability, FMEA + SCCAF, WCCA, DFMA, economics, git policy |
+| [`tools/`](tools/) | Checkers and calculators: traceability, FMEA + SCCAF, WCCA, DFMA, economics, git policy; `data.py` (data in one command) and `mapa.py` (repo map) |
 | [`cad/`](cad/) | Parametric OpenSCAD parts (`lib/`, `parts/`, `params/`) |
 | [`firmware/mcu/`](firmware/mcu/) · [`linux/`](linux/) | STM32U585 firmware (starts after the suction gate) · QRB2210 Python: AprilTag bench app today, navigation later |
 | [`sim/`](sim/) | Coverage, noisy-sensor and log-replay simulators |
@@ -379,6 +379,21 @@ python tools/fmea.py risk/dfmea.csv                 # RPN ranking + YC/YS classe
 python tools/wcca.py risk/wcca.yaml                 # worst-case circuits
 python tools/dfma.py risk/dfma/m4_separation_example.csv
 python tools/econ.py                                # payback, NPV, tornado
+```
+
+### 🧰 Data and scripts
+
+One command per read or write, so nobody (human or Claude) edits YAML/CSV/Markdown by hand. `MAPA.md` is the
+repo map, regenerated with `python tools/mapa.py`.
+
+```bash
+python tools/data.py status                         # version, Unreleased, requirements, open top risks, tests
+python tools/data.py req SR-004                     # one requirement (or --module M3, --status draft)
+python tools/data.py fmea --top 5                   # top risks (or one row: fmea F-004)
+python tools/data.py changelog --pr 25 --type feat --title "..." --change "..."
+python tools/data.py log suction-rig-results        # engineering-log entry from the template
+python tools/data.py release 0.4.0 --title "..."    # Unreleased -> dated heading + pyproject version
+python tools/mapa.py risk                           # files of one folder with rows/columns
 ```
 
 ### 🔁 Workflow
