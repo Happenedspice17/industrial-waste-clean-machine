@@ -96,22 +96,28 @@ verify their claims (dates, order of events, commands) before integrating.
 `/iso` standards check · `/bmc` business canvas · `/econ` economic evaluation · `/impact` technological impact ·
 `/sdg` SDG assessment · `/cad` parametric part · `/review` pre-PR review · `/log` log entry · `/adr` decision record · `/security` threat model + security review.
 
-## 6. Data scripts — use them instead of opening files by hand
+## 6. Routes and data scripts — use them instead of exploring or opening files by hand
 
-`tools/data.py` reads and writes the project data in one call each. Run it first; open the raw file only if the
-script does not cover the question. One command costs far fewer tokens than reading YAML/CSV/Markdown by hand.
+**Routes:** `MAPA.md` is the repo map (one line per folder). Detail of one folder: `python tools/mapa.py <folder>`.
+Do not walk the repo with find/ls or read files the route does not point to. After creating, moving or deleting
+files run `python tools/mapa.py` and commit `MAPA.md` in the same commit.
 
-| Need | Command |
+**Data:** `tools/data.py` reads and writes the project data in one call each. Run it first; open the raw file only
+if the script does not cover the question. New repeated read/write → add a subcommand (with a test in
+`tests/test_tools.py`) and a row below, not a one-off script. Standard: `plantilla-proyectos` (ESTANDAR.md).
+
+| Ask | Do |
 |---|---|
+| Where is something? | `MAPA.md` → `python tools/mapa.py <folder>` |
 | Where the project stands (version, Unreleased, requirements, open top risks, tests, last log) | `python tools/data.py status` |
 | One requirement / a module's requirements | `python tools/data.py req SR-004` · `req --module M3` · `req --status draft` |
 | Top risks or one FMEA row | `python tools/data.py fmea --top 5` · `fmea F-004` · `fmea --pfmea` |
 | CHANGELOG entry for a PR (DoD) | `python tools/data.py changelog --pr N --type feat --title "..." --change "..." --validation "..." --refs "SR-001"` |
 | Engineering-log entry (DoD) | `python tools/data.py log <topic> --problem "..." --change "..." --result "..."` |
 | Release `develop` → `main` | `python tools/data.py release 0.4.0 --title "..."` (moves Unreleased, bumps `pyproject.toml`) |
+| Economics / WCCA / DFMA numbers | `python tools/econ.py` · `python tools/wcca.py risk/wcca.yaml` · `python tools/dfma.py` |
 
-Add `--json` to `status`, `req` and `fmea` for machine output. New repeated read/write → add a subcommand here
-(with a test in `tests/test_tools.py`) rather than a one-off script.
+Add `--json` to `status`, `req` and `fmea` for machine output.
 
 ## 7. Commands that must pass
 

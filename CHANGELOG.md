@@ -8,6 +8,8 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ### #25 · 2026-12-12 · feat · One entry point for project data reads and writes
 - New `tools/data.py`: `status`, `req`, `fmea` (reads, `--json`) and `changelog`, `log`, `release` (writes); `CLAUDE.md` §6 tells Claude to use it before opening raw files.
+- New `tools/mapa.py` writes `MAPA.md` (repo map, one line per folder) per the `plantilla-proyectos` standard;
+  README "Data and scripts" section.
 - Unit test in `tests/test_tools.py`; engineering log `docs/engineering-log/2026-12-12-data-scripts.md`.
 - Validation: `python tools/check_all.py` passes; every subcommand run on the real files. Refs: N/A (tooling).
 
