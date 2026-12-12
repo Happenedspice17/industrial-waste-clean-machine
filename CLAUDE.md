@@ -96,7 +96,24 @@ verify their claims (dates, order of events, commands) before integrating.
 `/iso` standards check · `/bmc` business canvas · `/econ` economic evaluation · `/impact` technological impact ·
 `/sdg` SDG assessment · `/cad` parametric part · `/review` pre-PR review · `/log` log entry · `/adr` decision record · `/security` threat model + security review.
 
-## 6. Commands that must pass
+## 6. Data scripts — use them instead of opening files by hand
+
+`tools/data.py` reads and writes the project data in one call each. Run it first; open the raw file only if the
+script does not cover the question. One command costs far fewer tokens than reading YAML/CSV/Markdown by hand.
+
+| Need | Command |
+|---|---|
+| Where the project stands (version, Unreleased, requirements, open top risks, tests, last log) | `python tools/data.py status` |
+| One requirement / a module's requirements | `python tools/data.py req SR-004` · `req --module M3` · `req --status draft` |
+| Top risks or one FMEA row | `python tools/data.py fmea --top 5` · `fmea F-004` · `fmea --pfmea` |
+| CHANGELOG entry for a PR (DoD) | `python tools/data.py changelog --pr N --type feat --title "..." --change "..." --validation "..." --refs "SR-001"` |
+| Engineering-log entry (DoD) | `python tools/data.py log <topic> --problem "..." --change "..." --result "..."` |
+| Release `develop` → `main` | `python tools/data.py release 0.4.0 --title "..."` (moves Unreleased, bumps `pyproject.toml`) |
+
+Add `--json` to `status`, `req` and `fmea` for machine output. New repeated read/write → add a subcommand here
+(with a test in `tests/test_tools.py`) rather than a one-off script.
+
+## 7. Commands that must pass
 
 ```bash
 python tools/check_all.py          # branch, traceability, FMEA sanity, WCCA, ruff, pytest
@@ -104,7 +121,7 @@ pytest -q                          # unit tests for tools and linux/
 ruff check . && ruff format --check .
 ```
 
-## 7. Key numbers (do not re-derive unless inputs change)
+## 8. Key numbers (do not re-derive unless inputs change)
 
 Speed ≤ 0.38 m/s (0.15 m/s cleaning) · battery 12 V 24 Ah SLA, 144 Wh usable (50 % DoD) · ≈165 W average load
 (incl. dosing pump) → ≈52 min · listed BOM MXN 15,849.50 (17,530.50 with tooling; ≈20,160 with 15 % contingency)

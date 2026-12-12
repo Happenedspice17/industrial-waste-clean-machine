@@ -4,6 +4,7 @@ Plain Python, no network. `python tools/check_all.py` runs every blocking check 
 
 | Script | What it does |
 |---|---|
+| `data.py` | **One entry point for project data.** `status`, `req`, `fmea` (reads, `--json`); `changelog`, `log`, `release` (writes) |
 | `check_all.py` | Branch name, traceability, DFMEA, WCCA, ruff lint + format, pytest |
 | `check_branch.py` | Branch name follows `CONTRIBUTING.md` (`<type>/<issue>-<desc>`, `claude/…`, `release/…`) |
 | `check_commit_msg.py` | Conventional Commit message or PR title (`type(scope): subject`) |
