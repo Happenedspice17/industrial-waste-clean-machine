@@ -6,6 +6,11 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #25 · 2026-12-12 · feat · One entry point for project data reads and writes
+- New `tools/data.py`: `status`, `req`, `fmea` (reads, `--json`) and `changelog`, `log`, `release` (writes); `CLAUDE.md` §6 tells Claude to use it before opening raw files.
+- Unit test in `tests/test_tools.py`; engineering log `docs/engineering-log/2026-12-12-data-scripts.md`.
+- Validation: `python tools/check_all.py` passes; every subcommand run on the real files. Refs: N/A (tooling).
+
 ### #23 · 2026-11-27 · docs · Word version of the final report keeps diagrams and layout
 - New `docs/final-report/build_docx.py` + `render_svg.js` + `reference.docx`: the Word version keeps the diagrams
   (SVG → PNG), title page, GitHub box and bordered tables; `build.sh` uses it; `build-docx/` ignored.
