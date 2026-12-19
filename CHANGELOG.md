@@ -6,6 +6,12 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #26 · 2026-12-19 · chore · Leaner Claude instructions and a hook that blocks only real damage
+- CLAUDE.md compacted (9.9 → 9.0 KB) with a Complete work section, the PR flow the policy check expects and an Ask → Do table with every verification command; definition of done and engineering rules unchanged.
+- settings.json no longer asks before commit/push/merge/gh; pre_bash_guard.py blocks only force/deleting/direct pushes to main/develop, commits on them, --no-verify, rm -rf outside the repo and secrets (19 test cases).
+- git-gatekeeper agent folded into /review; START-HERE.md removed; /log uses data.py log, which now adds the README index row; CONTRIBUTING and docs/06 aligned with self-merge.
+- Validation: `python tools/check_all.py` passes; engineering log created with `data.py log`. Refs: N/A (tooling).
+
 ### #25 · 2026-12-12 · feat · One entry point for project data reads and writes
 - New `tools/data.py`: `status`, `req`, `fmea` (reads, `--json`) and `changelog`, `log`, `release` (writes); `CLAUDE.md` §6 tells Claude to use it before opening raw files.
 - New `tools/mapa.py` writes `MAPA.md` (repo map, one line per folder) per the `plantilla-proyectos` standard;
