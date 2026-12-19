@@ -16,9 +16,9 @@
 | Workflow | Job | Blocks merge |
 |---|---|---|
 | `branch-policy.yml` | branch name, PR title (Conventional Commit), PR body has requirement refs + test evidence, PR changes `CHANGELOG.md` | Yes |
-| `ci.yml` | ruff, pytest, traceability check, FMEA/WCCA sanity, markdown links (light) | Yes |
+| `ci.yml` (`python`) | ruff lint + format, pytest, traceability check, DFMEA/WCCA sanity | Yes |
 | `ci.yml` (`firmware`) | clang-format check + cppcheck when `firmware/**` has C/C++ | Yes |
-| `cad.yml` | OpenSCAD render of changed parts to STL artifact | Yes (render must succeed) |
+| `cad.yml` | On PRs touching `cad/`: OpenSCAD render of every part to an STL artifact | Yes (render must succeed) |
 
 ## Who can push
 
@@ -42,4 +42,6 @@ require linear history, restrict deletions.
 ## Local guards
 
 - `pre-commit install --hook-type pre-commit --hook-type commit-msg` → ruff, branch check, commit message check.
-- Claude Code hook `.claude/hooks/pre_bash_guard.py` blocks commits/pushes on `main`/`develop`, `--force`, `--no-verify`.
+- Claude Code hook `.claude/hooks/pre_bash_guard.py` blocks only real damage: commits on and direct, forced or
+  deleting pushes to `main`/`develop`, `--no-verify`, `rm -rf` outside the repo, `git add` of secret files
+  (tests in `tests/test_tools.py`). Commit, push of work branches, PR and merge run without asking.

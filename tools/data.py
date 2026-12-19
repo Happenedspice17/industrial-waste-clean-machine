@@ -197,6 +197,14 @@ def git_commits(base: str) -> list[str]:
     return res.stdout.split("\n")[:20] if res.returncode == 0 else []
 
 
+def index_row(text: str, day: str, title: str, filename: str) -> str:
+    """Add a row to the engineering-log README table, newest first, right under the header separator."""
+    row = f"| {day} | [{title}]({filename}) |"
+    if f"]({filename})" in text:
+        return text
+    return re.sub(r"(\|---\|---\|\n)", lambda m: m.group(1) + row + "\n", text, count=1)
+
+
 def cmd_log(a: argparse.Namespace) -> int:
     slug = re.sub(r"[^a-z0-9]+", "-", a.topic.lower()).strip("-")
     path = LOG_DIR / f"{a.date}-{slug}.md"
@@ -212,6 +220,9 @@ def cmd_log(a: argparse.Namespace) -> int:
     if commits:
         body = re.sub(r"(- \*\*Commits:\*\*)[^\n]*", lambda m: f"{m.group(1)} " + ", ".join(commits), body)
     path.write_text(body, encoding="utf-8")
+    index = LOG_DIR / "README.md"
+    if index.exists():
+        index.write_text(index_row(index.read_text(encoding="utf-8"), a.date, a.topic, path.name), encoding="utf-8")
     print(path.relative_to(ROOT))
     return 0
 
