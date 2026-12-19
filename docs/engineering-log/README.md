@@ -5,6 +5,7 @@ Each entry: problem, change, evidence, result.
 
 | Date | Entry |
 |---|---|
+| 2026-12-12 | [Data and map scripts (tools/data.py, tools/mapa.py)](2026-12-12-data-scripts.md) |
 | 2026-11-26 | [Final technical report (PROJECT.03)](2026-11-26-final-technical-report.md) |
 | 2026-11-25 | [Degreaser adopted (ADR-0008) and suction rig with wet trap (TP-S02)](2026-11-25-degreaser-decision.md) |
 | 2026-11-25 | [Handheld suction pre-test (TP-S01) and presentation v4](2026-11-25-handheld-suction-pretest.md) |

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 
 from tools import check_branch, check_commit_msg, check_traceability, data, dfma, econ, fmea, wcca
@@ -169,3 +172,47 @@ def test_data_changelog_and_release() -> None:
     assert released.index("## v0.2.0") < released.index("### #7") < released.index("## v0.1.0")
     with pytest.raises(SystemExit):
         data.release_text(text, "0.2.0", "Empty", "", "D2")
+
+
+def test_data_log_index_row() -> None:
+    text = "# Log\n\n| Date | Entry |\n|---|---|\n| 2026-11-26 | [Old](old.md) |\n"
+    added = data.index_row(text, "2026-12-19", "New", "2026-12-19-new.md")
+    assert added.index("2026-12-19-new.md") < added.index("old.md")
+    assert data.index_row(added, "2026-12-19", "New", "2026-12-19-new.md") == added
+
+
+def _hook():
+    path = Path(__file__).resolve().parents[1] / ".claude" / "hooks" / "pre_bash_guard.py"
+    spec = importlib.util.spec_from_file_location("pre_bash_guard", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.mark.parametrize(
+    ("command", "branch", "blocked"),
+    [
+        ("git push -u origin claude/fix-x", "claude/fix-x", False),
+        ("git push -u origin docs/develop-notes", "docs/develop-notes", False),
+        ("git -C repo -c push.negotiate=true push -u origin chore/x", "chore/x", False),
+        ("git push --force-with-lease origin claude/fix-x", "claude/fix-x", False),
+        ("git push origin --delete claude/fix-x", "main", False),
+        ("git commit -m 'feat(m3): x'", "claude/fix-x", False),
+        ("git reset --hard origin/develop", "develop", False),
+        ("rm -rf cad/out build", "claude/fix-x", False),
+        ("rm -rf /tmp/scratch", "claude/fix-x", False),
+        ("git push origin main", "claude/fix-x", True),
+        ("git push", "develop", True),
+        ("git push -f origin HEAD:develop", "claude/fix-x", True),
+        ("git push origin --delete develop", "claude/fix-x", True),
+        ("git commit -m 'x'", "main", True),
+        ("git commit --no-verify -m 'x'", "claude/fix-x", True),
+        ("rm -rf ~/", "claude/fix-x", True),
+        ("rm -rf /", "claude/fix-x", True),
+        ("git add .env", "claude/fix-x", True),
+        ("git add -f secrets/token.txt", "claude/fix-x", True),
+    ],
+)
+def test_bash_guard(command: str, branch: str, blocked: bool) -> None:
+    assert (_hook().check(command, branch) is not None) is blocked

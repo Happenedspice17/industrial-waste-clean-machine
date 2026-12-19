@@ -5,9 +5,9 @@ Claude: read this before exploring; detail of one folder with `python tools/mapa
 
 | Folder | Files | What is there |
 |---|--:|---|
-| `./` | 210 | root: CHANGELOG.md, CLAUDE.md, CONTRIBUTING.md, README.md, START-HERE.md |
-| `.claude/` | 29 | settings.json |
-| `.claude/agents/` | 13 | business-analyst.md, cad-parametric.md, cybersecurity-engineer.md … |
+| `./` | 208 | root: CHANGELOG.md, CLAUDE.md, CONTRIBUTING.md, README.md |
+| `.claude/` | 28 | settings.json |
+| `.claude/agents/` | 12 | business-analyst.md, cad-parametric.md, cybersecurity-engineer.md … |
 | `.claude/commands/` | 14 | adr.md, bmc.md, cad.md … |
 | `.claude/hooks/` | 1 | pre_bash_guard.py |
 | `.github/` | 9 | CODEOWNERS, branch-protection.json, pull_request_template.md |
