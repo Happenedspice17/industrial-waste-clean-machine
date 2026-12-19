@@ -6,6 +6,10 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #27 · 2026-12-19 · chore · Restore deny for `git reset --hard`
+- `.claude/settings.json` blocks `git reset --hard` again; #26 had dropped it and no other guard covered it.
+- Validation: `python tools/check_all.py` in CI. Refs: N/A (tooling).
+
 ### #26 · 2026-12-19 · chore · Leaner Claude instructions and a hook that blocks only real damage
 - CLAUDE.md compacted (9.9 → 9.0 KB) with a Complete work section, the PR flow the policy check expects and an Ask → Do table with every verification command; definition of done and engineering rules unchanged.
 - settings.json no longer asks before commit/push/merge/gh; pre_bash_guard.py blocks only force/deleting/direct pushes to main/develop, commits on them, --no-verify, rm -rf outside the repo and secrets (19 test cases).
