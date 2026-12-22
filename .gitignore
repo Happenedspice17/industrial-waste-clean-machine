@@ -24,3 +24,5 @@ docs/final-report/report.html
 docs/final-report/report.docx
 deliverable/
 docs/final-report/build-docx/
+.DS_Store
+Thumbs.db

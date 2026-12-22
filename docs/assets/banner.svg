@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t">
+  <title id="t">Autonomous Industrial Waste Cleaning and Separation Robot</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.6" stop-color="#10263a"/>
+      <stop offset="1" stop-color="#0d3b3a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00979d"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200"/>
+    <path d="M200 0V300M400 0V300M600 0V300M800 0V300M1000 0V300"/>
+  </g>
+  <g transform="translate(1030 140)" fill="none" stroke="#00979d" stroke-width="4" stroke-linejoin="round">
+    <rect x="-90" y="-50" width="180" height="80" rx="14" fill="#00979d" fill-opacity="0.12"/>
+    <circle cx="-50" cy="45" r="22" fill="#0b1220"/>
+    <circle cx="50" cy="45" r="22" fill="#0b1220"/>
+    <path d="M-90 10H-125V40" stroke="#f59e0b"/>
+    <path d="M-60 -20H-10M10 -20H60" stroke="#ffffff" stroke-opacity="0.5"/>
+  </g>
+  <rect x="80" y="234" width="260" height="6" rx="3" fill="url(#accent)"/>
+  <text x="80" y="128" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700">Industrial Waste Cleaning</text>
+  <text x="80" y="180" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700">and Separation Robot</text>
+  <text x="80" y="214" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20">Proyecto Mecatrónico I/II · Arduino UNO Q · Universidad Panamericana</text>
+</svg>
