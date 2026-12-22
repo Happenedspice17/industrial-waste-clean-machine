@@ -5,7 +5,7 @@ Claude: read this before exploring; detail of one folder with `python tools/mapa
 
 | Folder | Files | What is there |
 |---|--:|---|
-| `./` | 209 | root: CHANGELOG.md, CLAUDE.md, CONTRIBUTING.md, README.md |
+| `./` | 211 | root: CHANGELOG.md, CLAUDE.md, CONTRIBUTING.md, README.md |
 | `.claude/` | 28 | settings.json |
 | `.claude/agents/` | 12 | business-analyst.md, cad-parametric.md, cybersecurity-engineer.md … |
 | `.claude/commands/` | 14 | adr.md, bmc.md, cad.md … |
@@ -18,9 +18,10 @@ Claude: read this before exploring; detail of one folder with `python tools/mapa
 | `cad/params/` | 1 | wheel_hub_hex.json |
 | `cad/parts/` | 1 | wheel_hub_hex.scad |
 | `cad/tools/` | 1 | render.sh |
-| `docs/` | 130 | 00-project-context.md, 01-lessons-learned.md, 02-architecture.md … |
+| `docs/` | 132 | 00-project-context.md, 01-lessons-learned.md, 02-architecture.md … |
 | `docs/adr/` | 9 | 0000-template.md, 0001-arduino-uno-q.md, 0002-split-by-timing.md … |
-| [docs/engineering-log/](docs/engineering-log/README.md) | 17 | Engineering log |
+| `docs/assets/` | 1 | banner.svg |
+| [docs/engineering-log/](docs/engineering-log/README.md) | 18 | Engineering log |
 | [docs/final-report/](docs/final-report/README.md) | 47 | Final technical report — source files |
 | `docs/img/` | 3 | coverage_simulation.png, repo_qr.png, robot_side_view.jpg |
 | `docs/security/` | 1 | threat-model.md |

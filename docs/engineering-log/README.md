@@ -5,6 +5,7 @@ Each entry: problem, change, evidence, result.
 
 | Date | Entry |
 |---|---|
+| 2026-12-22 | [Repo audit: README banner, index and back-merge](2026-12-22-repo-audit-banner.md) |
 | 2026-12-19 | [Claude Code instructions audit](2026-12-19-claude-instructions-audit.md) |
 | 2026-12-12 | [Data and map scripts (tools/data.py, tools/mapa.py)](2026-12-12-data-scripts.md) |
 | 2026-11-26 | [Final technical report (PROJECT.03)](2026-11-26-final-technical-report.md) |

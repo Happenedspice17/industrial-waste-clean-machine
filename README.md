@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤖 Autonomous Industrial Waste Cleaning and Separation Robot
+<img src="docs/assets/banner.svg" alt="Autonomous Industrial Waste Cleaning and Separation Robot" width="100%">
 
 ### Proyecto Mecatrónico I/II · Universidad Panamericana · Arduino UNO Q (STM32U585 + Qualcomm QRB2210)
 
@@ -24,6 +24,17 @@ the shift change, separates the ferrous fraction and coarse solids on board, com
 **two separate waste streams**: recovered lubricant and drained, compacted chips.*
 
 </div>
+
+---
+
+## 📑 Contents
+
+[Status](#-project-status) · [Team](#-team) · [Documentation](#-documentation) · [Problem](#-the-problem) ·
+[How it works](#-how-it-works) · [Architecture](#-architecture-two-processors-two-timing-domains) ·
+[Validation toolkit](#-engineering-validation-toolkit) · [Decisions](#-engineering-decisions-and-why) ·
+[Simulations](#-simulations-and-calculations) · [Previous robot](#-built-on-our-previous-robot) ·
+[Layout](#-repository-layout) · [Getting started](#-getting-started) · [Roadmap](#-roadmap) ·
+[Credits](#-credits-and-ai-use) · [For Claude and other AIs](#-for-claude-and-other-ais) · [License](#-license)
 
 ---
 
@@ -445,6 +456,15 @@ helped write carry a `Co-Authored-By: Claude` trailer. Rules for AI output in th
 
 - Anthropic. (2026). *Claude Code* [AI coding assistant]. https://claude.com/claude-code
 - Anthropic. (2026). *Claude* [Large language model]. https://www.anthropic.com/claude
+
+---
+
+## 🤖 For Claude and other AIs
+
+Read [`MAPA.md`](MAPA.md) (repo map, regenerate with `python tools/mapa.py`) and [`CLAUDE.md`](CLAUDE.md) before
+exploring. Use `python tools/data.py status | req | fmea | changelog | log | release` instead of opening or editing
+YAML/CSV/Markdown by hand, and run `python tools/check_all.py` before every PR. Branch from `develop` and follow
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 

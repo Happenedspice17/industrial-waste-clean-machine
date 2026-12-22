@@ -6,6 +6,11 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #29 · 2026-12-22 · docs · README banner, contents index and AI section; repo audit
+- New `docs/assets/banner.svg` (1200×300) replaces the README title; contents index; "For Claude and other AIs" section pointing to `MAPA.md`, `CLAUDE.md` and `tools/data.py`.
+- `.gitignore` ignores `.DS_Store` and `Thumbs.db`; `MAPA.md` regenerated; engineering log `docs/engineering-log/2026-12-22-repo-audit-banner.md`.
+- Validation: `python tools/check_all.py` passes; banner rendered and checked; README links checked. Refs: N/A (tooling).
+
 ### #28 · 2026-12-22 · chore · Back-merge v0.3.1 into develop
 - Merges `main` into `develop` so `develop` carries the v0.3.1 release heading and `pyproject.toml` version 0.3.1;
   entries #25–#27 stay under Unreleased above the release heading.
