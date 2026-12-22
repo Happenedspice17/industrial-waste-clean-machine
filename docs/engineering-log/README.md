@@ -5,6 +5,7 @@ Each entry: problem, change, evidence, result.
 
 | Date | Entry |
 |---|---|
+| 2026-12-22 | [opus-5-6-time-estimates](2026-12-22-opus-5-6-time-estimates.md) |
 | 2026-12-22 | [Repo audit: README banner, index and back-merge](2026-12-22-repo-audit-banner.md) |
 | 2026-12-19 | [Claude Code instructions audit](2026-12-19-claude-instructions-audit.md) |
 | 2026-12-12 | [Data and map scripts (tools/data.py, tools/mapa.py)](2026-12-12-data-scripts.md) |
