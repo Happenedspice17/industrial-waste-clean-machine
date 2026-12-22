@@ -55,6 +55,8 @@ source of truth) · `risk/` (DFMEA, PFMEA, SCCAF, WCCA, DFMA) · `docs/adr/` · 
 8. **Measure real parts before CAD.** Parametric OpenSCAD, parameters in `cad/params/*.json`.
 9. **Removing code is engineering.** Delete dead paths rather than add flags.
 10. A request that contradicts a lesson or a rule here: **say so, then proceed the safe way.**
+11. **Time estimates are for people.** When you estimate how long something takes, count the team doing it by hand,
+    not you.
 
 ## Definition of done (the professor grades this process)
 

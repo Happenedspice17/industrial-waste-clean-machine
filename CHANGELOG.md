@@ -6,6 +6,11 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #30 · 2026-12-22 · docs · Time estimates count the team's hand work
+- CLAUDE.md rule 11: when Claude estimates how long something takes, it counts the team doing it by hand, not Claude (Opus 5.6 prompt review).
+- Engineering log `docs/engineering-log/2026-12-22-opus-5-6-time-estimates.md`.
+- Validation: `python tools/check_all.py` passes. Refs: N/A (tooling).
+
 ### #29 · 2026-12-22 · docs · README banner, contents index and AI section; repo audit
 - New `docs/assets/banner.svg` (1200×300) replaces the README title; contents index; "For Claude and other AIs" section pointing to `MAPA.md`, `CLAUDE.md` and `tools/data.py`.
 - `.gitignore` ignores `.DS_Store` and `Thumbs.db`; `MAPA.md` regenerated; engineering log `docs/engineering-log/2026-12-22-repo-audit-banner.md`.
