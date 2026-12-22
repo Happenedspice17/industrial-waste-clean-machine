@@ -6,6 +6,11 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
 
 ## Unreleased
 
+### #28 · 2026-12-22 · chore · Back-merge v0.3.1 into develop
+- Merges `main` into `develop` so `develop` carries the v0.3.1 release heading and `pyproject.toml` version 0.3.1;
+  entries #25–#27 stay under Unreleased above the release heading.
+- Validation: `python tools/check_all.py` in CI. Refs: N/A (tooling).
+
 ### #27 · 2026-12-19 · chore · Restore deny for `git reset --hard`
 - `.claude/settings.json` blocks `git reset --hard` again; #26 had dropped it and no other guard covered it.
 - Validation: `python tools/check_all.py` in CI. Refs: N/A (tooling).
@@ -22,6 +27,15 @@ changed, validation and the requirement/risk IDs touched. Stage narratives live 
   README "Data and scripts" section.
 - Unit test in `tests/test_tools.py`; engineering log `docs/engineering-log/2026-12-12-data-scripts.md`.
 - Validation: `python tools/check_all.py` passes; every subcommand run on the real files. Refs: N/A (tooling).
+
+## v0.3.1 · 2026-11-27 · Final report cites presentation v4; Word version with diagrams
+
+Still initial design (not frozen), waiting on the suction rig (TP-S02, ADR-0004). No prototype yet.
+
+### #24 · 2026-11-27 · release · v0.3.1 to main
+- Merged `develop` into `main` through `release/v0.3.1`; Unreleased entries #22 and #23 moved under this heading;
+  `pyproject.toml` version 0.3.1.
+- Validation: `python tools/check_all.py` passes. Refs: N/A (tooling).
 
 ### #23 · 2026-11-27 · docs · Word version of the final report keeps diagrams and layout
 - New `docs/final-report/build_docx.py` + `render_svg.js` + `reference.docx`: the Word version keeps the diagrams
